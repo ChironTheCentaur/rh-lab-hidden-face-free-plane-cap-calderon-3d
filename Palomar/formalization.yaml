@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Carleman Unique Continuation, Hidden-Face-Free Tiny-Patch & Unit-Collar Plane+Cap 3D Calderon Uniqueness
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting: (1) radial-weight Carleman unique continuation for Delta w = q w on preconnected open subsets of R^3 with continuous q; (2) tiny-patch 3D Calderon uniqueness on Q_L with zero value or normal-derivative assumptions on the two adjacent hidden faces {x_1 = -L/2} and {x_2 = -L/2} (assuming gamma = 1 near the remaining four faces); (3) hidden-plane plus hidden-spherical-cap 3D Calderon uniqueness with the standard physical collar gamma = 1 on the four accessible faces and NO Neumann or Robin conditions on the hidden plane or hidden cap, from two arbitrarily small, possibly disjoint open patches on the measured face; and (4) an explicit non-constant C^2 witness violating the hidden-cap Robin condition.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  msc2020:
+  - 35R30
+  - 35J15
+  - 35B60
+sources:
+- title: The Calderon problem with partial data on manifolds and applications
+  authors:
+  - Carlos E. Kenig
+  - Mikko Salo
+  type: paper
+  location: Analysis & PDE 6 (2013), 2003-2048; doi:10.2140/apde.2013.6.2003
+  relationship: extends
+  author_endorsement: n/a
+  note: Removes the hidden-face normal-derivative and hidden-cap Robin conditions from the wedge and inverted plane+cap partial-data 3D Calderon theorems by combining Schrodinger-level Kelvin transport, harmonic-squared collar propagation, and radial-weight Carleman unique continuation.
+- title: The Calderon problem with partial data
+  authors:
+  - Carlos E. Kenig
+  - Johannes Sjostrand
+  - Gunther Uhlmann
+  type: paper
+  location: Annals of Mathematics 165 (2007), no. 2, 567-591; doi:10.4007/annals.2007.165.567
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts shifted-pole Carleman estimates and complex geometrical optics solutions to wedge and inverted plane+cap domains with arbitrarily small, possibly disjoint source/receiver patches.
+completeness:
+  scope: complete
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized radial polynomial-weight Carleman unique continuation for Delta w = q w, eliminated hidden-face normal-derivative conditions via continuous-potential KSU CGOs, and proved unit-collar plane+cap tiny-patch uniqueness via harmonic-squared collar propagation and Schrodinger-level Kelvin transport.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. All statements use Mathlib-only weak H^1(Q_L) pairings, variational Dirichlet energies, and Mathlib's Laplacian.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: HiddenFaceFreePlaneCapCalderon3DChallenge
+  statements:
+  - source: Radial-weight Carleman unique continuation for Delta w = q w in R^3
+    lean: HiddenFaceFreePlaneCapCalderon3DChallenge.schrodinger_unique_continuation_3D
+    module: Palomar.Solution
+    status: proved
+    note: Direct wrapper of SchrodingerUniqueContinuation3D.unique_continuation.
+  - source: Hidden-face-free tiny-patch 3D Calderon uniqueness on Q_L
+    lean: HiddenFaceFreePlaneCapCalderon3DChallenge.tiny_patch_hidden_face_free_calderon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to TinyPatchHiddenFaceFreeCalderon3D.tiny_patch_hidden_face_free_calderon_3D.
+  - source: Hidden plane + hidden spherical cap tiny-patch 3D Calderon uniqueness with standard gamma = 1 collar
+    lean: HiddenFaceFreePlaneCapCalderon3DChallenge.plane_cap_unit_collar_tiny_patch_calderon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to PlaneCapTinyPatchUnitCollar3D.plane_cap_unit_collar_tiny_patch_calderon_3D.
+  - source: Non-Robin unit-collar interior plane+cap witness with disjoint patches
+    lean: HiddenFaceFreePlaneCapCalderon3DChallenge.plane_cap_unit_collar_nonrobin_witness_3D
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to PlaneCapTinyPatchUnitCollar3D.plane_cap_unit_collar_tiny_patch_witness and capMap_closedBox3_subset_closedBall.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

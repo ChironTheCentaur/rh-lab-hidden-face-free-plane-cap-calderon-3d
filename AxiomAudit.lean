@@ -1,0 +1,12 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms HiddenFaceFreePlaneCapCalderon3DChallenge.schrodinger_unique_continuation_3D
+#print axioms HiddenFaceFreePlaneCapCalderon3DChallenge.tiny_patch_hidden_face_free_calderon_3D_H1
+#print axioms HiddenFaceFreePlaneCapCalderon3DChallenge.plane_cap_unit_collar_tiny_patch_calderon_3D_H1
+#print axioms HiddenFaceFreePlaneCapCalderon3DChallenge.plane_cap_unit_collar_nonrobin_witness_3D

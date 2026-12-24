@@ -1,0 +1,19 @@
+{
+  "title": "Carleman Unique Continuation, Hidden-Face-Free Tiny-Patch & Unit-Collar Plane+Cap 3D Calderon Uniqueness (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.36.0 + Mathlib formalization of radial-weight Carleman unique continuation for Delta w = q w, hidden-face-free tiny-patch 3D Calderon uniqueness on Q_L, and unit-collar plane+cap tiny-patch 3D Calderon uniqueness with zero Neumann or Robin conditions on the hidden surfaces.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Carleman estimate",
+    "unique continuation",
+    "partial data Calderon problem",
+    "Kenig-Salo"
+  ]
+}
