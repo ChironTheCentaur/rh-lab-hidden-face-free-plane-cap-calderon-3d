@@ -220,9 +220,11 @@ private lemma mem_H10Box3_iff {L : ℝ} (hL : 0 < L) (U : H1Ambient L) :
     · rintro ⟨W, ⟨e, he, hb, rfl⟩, rfl⟩
       exact ⟨e, he, hb, isH1Jet_embH1 hL (he.of_le (by norm_num))⟩
   have hcl_eq := congrArg closure hset
-  exact (by rw [hcl_eq]; exact mem_closure_ext_h10Pre_iff hL U' :
-    U' ∈ closure ({ V : MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.H1Ambient L |
-      ∃ (e : R3 → ℝ), ContDiff ℝ 2 e ∧ VanishesBoxBdryR L e ∧ IsH1Jet L e V }) ↔ _)
+  have hmem : U ∈ H10Box3 L ↔
+      U' ∈ closure (Subtype.val '' (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h10Pre L hL :
+        Set (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.H1Box3 L))) :=
+    Iff.of_eq (congrArg (U' ∈ ·) hcl_eq)
+  exact hmem.trans (mem_closure_ext_h10Pre_iff hL U')
 
 private lemma isWeakH1AnisoHarmonic_iff {L : ℝ} (hL : 0 < L) (A : AnisoMatR 3) (U : H1Ambient L) :
     IsWeakH1AnisoHarmonic L A U ↔
