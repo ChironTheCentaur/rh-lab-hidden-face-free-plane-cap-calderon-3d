@@ -23,7 +23,7 @@ sources:
   - Mikko Salo
   type: paper
   location: Analysis & PDE 6 (2013), 2003-2048; doi:10.2140/apde.2013.6.2003
-  relationship: extends
+  relationship: adapts
   author_endorsement: n/a
   note: Removes the hidden-face normal-derivative and hidden-cap Robin conditions from the wedge and inverted plane+cap partial-data 3D Calderon theorems by combining Schrodinger-level Kelvin transport, harmonic-squared collar propagation, and radial-weight Carleman unique continuation.
 - title: The Calderon problem with partial data
